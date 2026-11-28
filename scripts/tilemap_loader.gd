@@ -3,6 +3,12 @@ extends Node2D
 
 const PlatformerConfig = preload("res://scripts/config.gd")
 
+const TEX_GROUND := preload("res://assets/kenney/tile_0002.png")
+const TEX_BRICK := preload("res://assets/kenney/tile_0010.png")
+const TEX_QUESTION := preload("res://assets/kenney/tile_0011.png")
+const TEX_SPENT := preload("res://assets/kenney/tile_0030.png")
+const TEX_FLAG := preload("res://assets/kenney/tile_0111.png")
+
 signal coin_collected(col: int, row: int)
 signal goal_reached
 
@@ -78,10 +84,11 @@ func _create_solid_block(pos: Vector2, ts: float, color: Color, name_prefix: Str
 	shape.shape = rect
 	body.add_child(shape)
 
-	var visual := ColorRect.new()
-	visual.color = color
-	visual.size = Vector2(ts - 1.0, ts - 1.0)
-	visual.position = Vector2(-ts / 2.0, -ts / 2.0)
+	var visual := Sprite2D.new()
+	visual.texture = TEX_GROUND if name_prefix == "Ground" else TEX_BRICK
+	visual.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var tex_sz := visual.texture.get_size()
+	visual.scale = Vector2(ts / maxf(1.0, tex_sz.x), ts / maxf(1.0, tex_sz.y))
 	body.add_child(visual)
 
 	add_child(body)
@@ -101,11 +108,12 @@ func _create_question_block(pos: Vector2, ts: float, col: int, row: int) -> void
 	shape.shape = rect
 	body.add_child(shape)
 
-	var visual := ColorRect.new()
+	var visual := Sprite2D.new()
 	visual.name = "Visual"
-	visual.color = Color("#f59e0b") # Gold
-	visual.size = Vector2(ts - 1.0, ts - 1.0)
-	visual.position = Vector2(-ts / 2.0, -ts / 2.0)
+	visual.texture = TEX_QUESTION
+	visual.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var tex_sz := visual.texture.get_size()
+	visual.scale = Vector2(ts / maxf(1.0, tex_sz.x), ts / maxf(1.0, tex_sz.y))
 	body.add_child(visual)
 
 	question_blocks[Vector2i(col, row)] = body
@@ -122,10 +130,11 @@ func _create_flagpole(pos: Vector2, ts: float) -> void:
 	shape.shape = rect
 	area.add_child(shape)
 
-	var visual := ColorRect.new()
-	visual.color = Color("#fef08a")
-	visual.size = Vector2(ts * 0.3, ts)
-	visual.position = Vector2(-ts * 0.15, -ts / 2.0)
+	var visual := Sprite2D.new()
+	visual.texture = TEX_FLAG
+	visual.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var tex_sz := visual.texture.get_size()
+	visual.scale = Vector2(ts / maxf(1.0, tex_sz.x), ts / maxf(1.0, tex_sz.y))
 	area.add_child(visual)
 
 	area.body_entered.connect(_on_flag_body_entered)
@@ -143,9 +152,11 @@ func hit_block(block: StaticBody2D) -> void:
 	var col: int = block.get_meta("col", -1)
 	var row: int = block.get_meta("row", -1)
 
-	var visual: ColorRect = block.get_node_or_null("Visual")
-	if visual:
-		visual.color = Color("#64748b") # Spent block slate-gray
+	var visual_node := block.get_node_or_null("Visual")
+	if visual_node is Sprite2D:
+		(visual_node as Sprite2D).texture = TEX_SPENT
+	elif visual_node is ColorRect:
+		(visual_node as ColorRect).color = Color("#64748b")
 
 	# Sanfte Bounce-Animation
 	var tween := create_tween()

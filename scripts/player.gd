@@ -2,6 +2,8 @@ class_name PlatformerPlayer
 extends CharacterBody2D
 
 const PlatformerConfig = preload("res://scripts/config.gd")
+const TEX_HERO_IDLE := preload("res://assets/kenney/hero_0.png")
+const TEX_HERO_WALK := preload("res://assets/kenney/hero_1.png")
 
 signal block_hit_from_below(block: StaticBody2D)
 signal player_jumped
@@ -9,11 +11,24 @@ signal player_jumped
 var coyote_timer: float = 0.0
 var jump_buffer_timer: float = 0.0
 var is_facing_right: bool = true
+var _anim_timer: float = 0.0
 
 @onready var visual_body: ColorRect = get_node_or_null("Visual/Body")
 @onready var visual_visor: ColorRect = get_node_or_null("Visual/Visor")
+var _hero_sprite: Sprite2D = null
 
 func _ready() -> void:
+	if visual_body:
+		visual_body.visible = false
+	if visual_visor:
+		visual_visor.visible = false
+	_hero_sprite = Sprite2D.new()
+	_hero_sprite.texture = TEX_HERO_IDLE
+	_hero_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var tex_sz := TEX_HERO_IDLE.get_size()
+	var s := 34.0 / maxf(1.0, tex_sz.y)
+	_hero_sprite.scale = Vector2(s, s)
+	add_child(_hero_sprite)
 	reset_position()
 
 func reset_position(pos: Vector2 = Vector2(PlatformerConfig.START_X, PlatformerConfig.START_Y)) -> void:
@@ -83,6 +98,8 @@ func update_kinematics(delta: float, input_left: bool, input_right: bool, input_
 		position += velocity * delta
 
 func _update_visor() -> void:
+	if _hero_sprite:
+		_hero_sprite.flip_h = not is_facing_right
 	if visual_visor:
 		if is_facing_right:
 			visual_visor.position.x = 8.0
