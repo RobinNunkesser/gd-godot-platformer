@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgr6cjry1esej"
-path="res://.godot/imported/tile_0011.png-19196238188cc8b6665472b4175417ef.ctex"
+uid="uid://c778lys2d8bkd"
+path="res://.godot/imported/block_coin.png-80c3fbed24be44c097db16227488a415.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/kenney/tile_0011.png"
-dest_files=["res://.godot/imported/tile_0011.png-19196238188cc8b6665472b4175417ef.ctex"]
+source_file="res://assets/kenney/block_coin.png"
+dest_files=["res://.godot/imported/block_coin.png-80c3fbed24be44c097db16227488a415.ctex"]
 
 [params]
 

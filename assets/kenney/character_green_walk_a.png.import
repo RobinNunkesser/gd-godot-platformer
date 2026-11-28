@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1pfxoie0gye"
-path="res://.godot/imported/tile_0030.png-6722bb59756f393f87eb73aa329ddbf3.ctex"
+uid="uid://dxwm36u5yww3k"
+path="res://.godot/imported/character_green_walk_a.png-b7686a611babc91dcc84b105a05a4c1f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/kenney/tile_0030.png"
-dest_files=["res://.godot/imported/tile_0030.png-6722bb59756f393f87eb73aa329ddbf3.ctex"]
+source_file="res://assets/kenney/character_green_walk_a.png"
+dest_files=["res://.godot/imported/character_green_walk_a.png-b7686a611babc91dcc84b105a05a4c1f.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kvtipfd6pbs"
-path="res://.godot/imported/tile_0151.png-c68b304ea943088f5cc94e7bb8798c62.ctex"
+uid="uid://d4ih7np7kic12"
+path="res://.godot/imported/brick_brown.png-6e2699bbb27d222fa60a8bf1f92913fa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/kenney/tile_0151.png"
-dest_files=["res://.godot/imported/tile_0151.png-c68b304ea943088f5cc94e7bb8798c62.ctex"]
+source_file="res://assets/kenney/brick_brown.png"
+dest_files=["res://.godot/imported/brick_brown.png-6e2699bbb27d222fa60a8bf1f92913fa.ctex"]
 
 [params]
 

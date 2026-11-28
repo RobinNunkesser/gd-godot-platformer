@@ -2,8 +2,9 @@ class_name PlatformerPlayer
 extends CharacterBody2D
 
 const PlatformerConfig = preload("res://scripts/config.gd")
-const TEX_HERO_IDLE := preload("res://assets/kenney/hero_0.png")
-const TEX_HERO_WALK := preload("res://assets/kenney/hero_1.png")
+const TEX_HERO_IDLE := preload("res://assets/kenney/character_green_idle.png")
+const TEX_HERO_WALK := preload("res://assets/kenney/character_green_walk_a.png")
+const TEX_HERO_JUMP := preload("res://assets/kenney/character_green_jump.png")
 
 signal block_hit_from_below(block: StaticBody2D)
 signal player_jumped
@@ -24,9 +25,9 @@ func _ready() -> void:
 		visual_visor.visible = false
 	_hero_sprite = Sprite2D.new()
 	_hero_sprite.texture = TEX_HERO_IDLE
-	_hero_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_hero_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var tex_sz := TEX_HERO_IDLE.get_size()
-	var s := 34.0 / maxf(1.0, tex_sz.y)
+	var s := 40.0 / maxf(1.0, tex_sz.y)
 	_hero_sprite.scale = Vector2(s, s)
 	add_child(_hero_sprite)
 	reset_position()

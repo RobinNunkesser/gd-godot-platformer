@@ -3,11 +3,11 @@ extends Node2D
 
 const PlatformerConfig = preload("res://scripts/config.gd")
 
-const TEX_GROUND := preload("res://assets/kenney/tile_0002.png")
-const TEX_BRICK := preload("res://assets/kenney/tile_0010.png")
-const TEX_QUESTION := preload("res://assets/kenney/tile_0011.png")
-const TEX_SPENT := preload("res://assets/kenney/tile_0030.png")
-const TEX_FLAG := preload("res://assets/kenney/tile_0111.png")
+const TEX_GROUND := preload("res://assets/kenney/terrain_grass_block.png")
+const TEX_BRICK := preload("res://assets/kenney/brick_brown.png")
+const TEX_QUESTION := preload("res://assets/kenney/block_coin.png")
+const TEX_SPENT := preload("res://assets/kenney/block_empty.png")
+const TEX_FLAG := preload("res://assets/kenney/flag_green_a.png")
 
 signal coin_collected(col: int, row: int)
 signal goal_reached
@@ -86,7 +86,7 @@ func _create_solid_block(pos: Vector2, ts: float, color: Color, name_prefix: Str
 
 	var visual := Sprite2D.new()
 	visual.texture = TEX_GROUND if name_prefix == "Ground" else TEX_BRICK
-	visual.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	visual.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var tex_sz := visual.texture.get_size()
 	visual.scale = Vector2(ts / maxf(1.0, tex_sz.x), ts / maxf(1.0, tex_sz.y))
 	body.add_child(visual)
@@ -111,7 +111,7 @@ func _create_question_block(pos: Vector2, ts: float, col: int, row: int) -> void
 	var visual := Sprite2D.new()
 	visual.name = "Visual"
 	visual.texture = TEX_QUESTION
-	visual.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	visual.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var tex_sz := visual.texture.get_size()
 	visual.scale = Vector2(ts / maxf(1.0, tex_sz.x), ts / maxf(1.0, tex_sz.y))
 	body.add_child(visual)
@@ -132,7 +132,7 @@ func _create_flagpole(pos: Vector2, ts: float) -> void:
 
 	var visual := Sprite2D.new()
 	visual.texture = TEX_FLAG
-	visual.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	visual.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var tex_sz := visual.texture.get_size()
 	visual.scale = Vector2(ts / maxf(1.0, tex_sz.x), ts / maxf(1.0, tex_sz.y))
 	area.add_child(visual)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcldka8svbbo7"
-path="res://.godot/imported/tile_0111.png-195e80e24768f4bb96b1fb656435545a.ctex"
+uid="uid://bbjj3n7hs6h3c"
+path="res://.godot/imported/terrain_grass_block.png-be5ea9de3efaecf4fe0a536b1cb33ac2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/kenney/tile_0111.png"
-dest_files=["res://.godot/imported/tile_0111.png-195e80e24768f4bb96b1fb656435545a.ctex"]
+source_file="res://assets/kenney/terrain_grass_block.png"
+dest_files=["res://.godot/imported/terrain_grass_block.png-be5ea9de3efaecf4fe0a536b1cb33ac2.ctex"]
 
 [params]
 

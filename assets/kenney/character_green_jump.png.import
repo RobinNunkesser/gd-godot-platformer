@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmipoqjxbgd83"
-path="res://.godot/imported/tile_0002.png-7b6ed2698ec7b2832d9a79ea003779bf.ctex"
+uid="uid://da1ri73sd0cxn"
+path="res://.godot/imported/character_green_jump.png-fac57fed3cb1b4baa8fb579c242bb08c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/kenney/tile_0002.png"
-dest_files=["res://.godot/imported/tile_0002.png-7b6ed2698ec7b2832d9a79ea003779bf.ctex"]
+source_file="res://assets/kenney/character_green_jump.png"
+dest_files=["res://.godot/imported/character_green_jump.png-fac57fed3cb1b4baa8fb579c242bb08c.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkl6va3slihrg"
-path="res://.godot/imported/hero_1.png-fe05374e415e0fa07142cf8e27c273bf.ctex"
+uid="uid://54u832j88dg7"
+path="res://.godot/imported/character_green_idle.png-5a8299af6c9378aab761ace2d136e214.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/kenney/hero_1.png"
-dest_files=["res://.godot/imported/hero_1.png-fe05374e415e0fa07142cf8e27c273bf.ctex"]
+source_file="res://assets/kenney/character_green_idle.png"
+dest_files=["res://.godot/imported/character_green_idle.png-5a8299af6c9378aab761ace2d136e214.ctex"]
 
 [params]
 
