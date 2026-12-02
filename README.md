@@ -1,5 +1,7 @@
 # 🎮 gd-platformer-godot (Retro Tile-Platformer in Godot 4)
 
+Die Arcade-Ansichten zeigen einzelne Levelergebnisse und eine ewige Rangliste nach Punkten mit Münzen und abgeschlossenen Leveln. Beide beginnen neu; alte Daten bleiben erhalten.
+
 > **Didaktisches 2D/2.5D-Tile-Platformer-Gegenstück** zur Vorlesung *Interaktive Grafikanwendungen (IGA)*  
 > Duale Implementierung (Target 1: Godot 4 Native 2D / 2.5D) basierend auf demselben **Micro-GDD** wie [`ts-babylonjs-platformer`](https://github.com/RobinNunkesser/ts-platformer-babylonjs).
 
